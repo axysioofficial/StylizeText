@@ -11,6 +11,10 @@ const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage.jsx'));
 const FaqPage = lazy(() => import('./pages/FaqPage.jsx'));
 const TermsPage = lazy(() => import('./pages/TermsPage.jsx'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage.jsx'));
+const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage.jsx'));
+const CookiePolicyPage = lazy(() => import('./pages/CookiePolicyPage.jsx'));
+const BlogPage = lazy(() => import('./pages/BlogPage.jsx'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage.jsx'));
 
 function RouteFallback() {
   return (
@@ -122,6 +126,38 @@ export default function App() {
         element={
           <Suspense fallback={<RouteFallback />}>
             <PrivacyPolicyPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/disclaimer"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <DisclaimerPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/cookie-policy"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <CookiePolicyPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/blog"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <BlogPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/blog/:slug"
+        element={
+          <Suspense fallback={<RouteFallback />}>
+            <BlogPostPage />
           </Suspense>
         }
       />

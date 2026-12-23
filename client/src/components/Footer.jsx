@@ -4,6 +4,7 @@ import BrandLogo from './BrandLogo.jsx';
 
 const RESOURCE_LINKS = [
   { to: '/how-it-works', label: 'How It Works' },
+  { to: '/blog', label: 'Blog' },
   { to: '/faq', label: 'FAQ' },
   { to: '/about', label: 'About Us' },
 ];
@@ -12,6 +13,8 @@ const LEGAL_LINKS = [
   { to: '/contact', label: 'Contact Us' },
   { to: '/privacy-policy', label: 'Privacy Policy' },
   { to: '/terms', label: 'Terms & Conditions' },
+  { to: '/disclaimer', label: 'Disclaimer' },
+  { to: '/cookie-policy', label: 'Cookie Policy' },
 ];
 
 export default function Footer() {
