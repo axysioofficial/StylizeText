@@ -36,7 +36,7 @@ const SECTIONS = [
   {
     title: '6. Cookies & Third-Party Services',
     body: [
-      'StylizeText loads the Inter web font from Google Fonts for clean UI typography. We do not currently set tracking cookies for behavioral profiling. If third-party analytics or advertising partners are added in the future, this policy will be updated accordingly.',
+      'StylizeText loads the Inter web font from Google Fonts for clean UI typography. With your consent only, we also use Google Tag Manager and Google Analytics 4 to measure page views and which font styles are copied. Analytics data (including IP-derived approximate location, device and browser details) is processed by Google. If you decline in the cookie banner, no analytics cookies are set. You can change your choice any time via “Cookie settings” in the footer. We do not use advertising or behavioral-profiling cookies, and the text you type is never sent to analytics.',
     ],
   },
   {

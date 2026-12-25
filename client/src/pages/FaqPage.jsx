@@ -40,7 +40,7 @@ export default function FaqPage() {
     <PageLayout
       path="/faq"
       navLabel="FAQ"
-      title="FAQ — Frequently Asked Questions About Fancy Unicode Fonts | StylizeText"
+      title="FAQ – Fancy Unicode Fonts Questions | StylizeText"
       description="Get clear answers about how StylizeText Unicode fonts work, Instagram & Free Fire compatibility, accessibility, privacy, and copy-paste tips."
       keywords="fancy text faq, unicode fonts questions, instagram font help, zalgo text faq, stylizetext support"
       badge="Help Center"

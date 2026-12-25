@@ -10,6 +10,12 @@ const STORAGE_TABLE = [
     retention: 'Until you clear browser data',
   },
   {
+    key: 'stylizetext_consent',
+    type: 'localStorage',
+    purpose: 'Remembers whether you accepted or declined analytics cookies.',
+    retention: 'Until you clear browser data',
+  },
+  {
     key: 'stylizetext_view',
     type: 'localStorage',
     purpose: 'Saves your preferred layout choice (Grid or List view).',
@@ -27,23 +33,30 @@ const SECTIONS = [
   {
     title: '2. How StylizeText Uses Browser Storage',
     body: [
-      'StylizeText is built to respect your privacy. We do not use intrusive advertising cookies or cross-site tracking pixels. Instead, we use lightweight browser `localStorage` purely to remember your favorites and preferred layout view.',
+      'StylizeText is built to respect your privacy. We do not use advertising cookies or cross-site tracking pixels. We use lightweight browser `localStorage` to remember your favorites, layout view and cookie choice, and, only if you accept, Google Analytics to measure how the site is used.',
     ],
   },
   {
     title: '3. Third-Party Services',
     body: [
-      'We load the Inter font family from Google Fonts so the interface looks sharp and consistent. Google may process standard technical request metadata (such as IP address or browser type) in accordance with its own privacy policy. If analytics or advertising cookies are introduced later, we will update this page and display appropriate notice.',
+      'We load the Inter font family from Google Fonts so the interface looks sharp and consistent. Google may process standard technical request metadata (such as IP address or browser type) in accordance with its own privacy policy. ',
     ],
   },
   {
-    title: '4. How to Manage or Clear Your Storage',
+    title: '4. Analytics (Google Tag Manager & Google Analytics 4)',
+    body: [
+      'We use Google Tag Manager to load Google Analytics 4. Analytics only starts after you click “Accept analytics” in the cookie banner. If you decline, no analytics cookies are set and analytics storage stays denied (Google Consent Mode).',
+      'When accepted, Google Analytics sets cookies such as _ga and _ga_* (up to 2 years) and receives your page views, the font style you copy, approximate location, device and browser details. We do not send the text you type. You can change your choice at any time with “Cookie settings” in the footer, or delete the cookies in your browser.',
+    ],
+  },
+  {
+    title: '5. How to Manage or Clear Your Storage',
     body: [
       'You can clear all StylizeText preferences anytime through your browser’s Settings → Privacy & Security → Clear browsing data / Site data. Doing so simply resets your saved favorites and returns the layout to Grid view—no features will break.',
     ],
   },
   {
-    title: '5. Policy Updates',
+    title: '6. Policy Updates',
     body: [
       'We may update this Cookie Policy whenever our technical stack or privacy practices evolve. Any changes will be reflected on this page with an updated revision date.',
     ],
@@ -57,7 +70,7 @@ export default function CookiePolicyPage() {
     name: `Cookie Policy — ${SITE_NAME}`,
     url: `${SITE_URL}/cookie-policy`,
     description:
-      'Learn how StylizeText uses browser localStorage and cookies to save your font favorites and layout preferences without intrusive tracking.',
+      'Learn how StylizeText uses browser localStorage and cookies to save your font favorites and layout preferences and optional, consent-based analytics.',
     dateModified: '2026-12-23',
   };
 
@@ -66,7 +79,7 @@ export default function CookiePolicyPage() {
       path="/cookie-policy"
       navLabel="Cookie Policy"
       title="Cookie Policy — StylizeText"
-      description="Clear details on how StylizeText uses minimal localStorage preferences instead of tracking cookies, plus instructions for managing browser storage."
+      description="How StylizeText uses localStorage preferences and, only with your consent, Google Analytics cookies, plus how to manage your choice."
       keywords="stylizetext cookie policy, localstorage policy, browser cookies notice"
       badge="Last Updated: December 23, 2026"
       h1Start="Cookie"

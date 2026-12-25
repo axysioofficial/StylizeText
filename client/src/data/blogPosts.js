@@ -2,6 +2,7 @@ export const BLOG_POSTS = [
   {
     slug: 'best-instagram-bio-fonts-2026',
     title: '10 Best Instagram Bio Fonts to Stand Out in 2026',
+    seoTitle: '10 Best Instagram Bio Fonts in 2026 | StylizeText',
     excerpt:
       'Discover which clean Unicode cursive, bold, and small caps fonts actually look sharp on both iPhone and Android—and how to avoid clipping in your IG bio.',
     category: 'Instagram',
@@ -38,6 +39,7 @@ export const BLOG_POSTS = [
   {
     slug: 'stylish-free-fire-bgmi-names-guide',
     title: 'How to Create Stylish Free Fire & BGMI Names with Symbols',
+    seoTitle: 'Stylish Free Fire & BGMI Names with Symbols | StylizeText',
     excerpt:
       'Build clean, unique esports gamer tags with angel wings, crowns, brackets, and small caps—without triggering invalid-character errors inside game lobbies.',
     category: 'Gaming',
@@ -73,6 +75,7 @@ export const BLOG_POSTS = [
   {
     slug: 'how-unicode-fancy-text-works',
     title: 'How Unicode Fancy Text Generators Actually Work (Plus Accessibility Tips)',
+    seoTitle: 'How Unicode Fancy Text Works (+ Accessibility) | StylizeText',
     excerpt:
       'Ever wondered why fancy text keeps its style when you copy and paste into WhatsApp, Discord, or X? Here is the simple science behind Unicode mapping.',
     category: 'Guides',

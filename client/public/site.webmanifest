@@ -1,0 +1,13 @@
+{
+  "name": "StylizeText — Fancy Text Generator",
+  "short_name": "StylizeText",
+  "description": "Free fancy text generator with 114 Unicode fonts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/logo.png", "sizes": "any", "type": "image/png" }
+  ]
+}

@@ -35,9 +35,9 @@ export const SEO_PAGES = {
     key: 'home',
     path: '/',
     navLabel: 'All Fonts',
-    title: 'StylizeText — Free Fancy Text Generator (110+ Stylish Fonts & Copy Paste)',
+    title: 'Fancy Text Generator – 114 Cool Fonts | StylizeText',
     description:
-      'Convert plain text into 110+ cool, cursive, bold, gaming, and glitch Unicode fonts instantly. One-click copy and paste for Instagram bios, Free Fire/BGMI names, Discord, and WhatsApp.',
+      'Free fancy text generator with 114 Unicode styles. Make cool, cursive, bold, gaming and glitch text, then copy and paste it to Instagram, Free Fire and Discord.',
     keywords:
       'fancy text generator, stylish font generator, copy paste fonts, unicode text generator, cool fonts, instagram bio fonts, gaming name generator',
     badge: '114 Unicode Font Styles',
@@ -58,9 +58,9 @@ export const SEO_PAGES = {
     key: 'instagram',
     path: '/instagram-fonts',
     navLabel: 'Instagram Fonts',
-    title: 'Instagram Bio Fonts Generator — Stylish Copy & Paste Fonts | StylizeText',
+    title: 'Instagram Fonts Generator – Bio & Caption Fonts | StylizeText',
     description:
-      'Generate aesthetic Instagram bio fonts, cursive names, and cool caption text with one click. Preview your font inside a realistic Instagram profile mockup before pasting.',
+      'Generate aesthetic Instagram bio fonts, cursive names and caption text in one click. Preview inside an Instagram profile mockup before you paste.',
     keywords:
       'instagram fonts, instagram bio font generator, aesthetic fonts for instagram, cursive ig bio, copy paste ig fonts',
     badge: 'Instagram Bio Fonts',
@@ -98,9 +98,9 @@ export const SEO_PAGES = {
     key: 'gaming',
     path: '/gaming-names',
     navLabel: 'Gaming Names',
-    title: 'Stylish Gaming Name Generator — Free Fire, BGMI & Discord | StylizeText',
+    title: 'Stylish Gaming Names – Free Fire & BGMI | StylizeText',
     description:
-      'Create pro stylish gaming names with crowns, wings, brackets, and esports symbols for Free Fire, BGMI, PUBG, Valorant, and Discord. Instant one-click copy and paste.',
+      'Create stylish gaming names with crowns, wings, brackets and esports symbols for Free Fire, BGMI, Valorant and Discord. One-click copy and paste.',
     keywords:
       'gaming name generator, free fire stylish name, bgmi stylish name generator, discord nickname fonts, esports clan tag symbols',
     badge: 'Free Fire • BGMI • Discord',
@@ -138,9 +138,9 @@ export const SEO_PAGES = {
     key: 'cursive',
     path: '/cursive-text-generator',
     navLabel: 'Cursive Text',
-    title: 'Cursive & Calligraphy Text Generator — Script Fonts Copy Paste | StylizeText',
+    title: 'Cursive Text Generator – Copy & Paste Fonts | StylizeText',
     description:
-      'Convert plain text into elegant cursive, bold script, italic, and sparkle calligraphy Unicode fonts. Copy and paste instantly for Instagram, invitations, bios, and aesthetic posts.',
+      'Turn plain text into elegant cursive, bold script and calligraphy Unicode fonts. Copy and paste instantly for Instagram bios, invitations and posts.',
     keywords:
       'cursive text generator, calligraphy font generator, script text copy paste, italic font generator, aesthetic cursive letters',
     badge: 'Cursive & Calligraphy',
@@ -174,9 +174,9 @@ export const SEO_PAGES = {
     key: 'glitch',
     path: '/glitch-text-generator',
     navLabel: 'Glitch / Zalgo',
-    title: 'Glitch & Zalgo Text Generator — Cursed Creepy Text Copy Paste | StylizeText',
+    title: 'Glitch & Zalgo Text Generator – Copy & Paste | StylizeText',
     description:
-      'Generate creepy Zalgo, corrupted, slashed, dripping, and cursed glitch Unicode text instantly. Perfect for Discord memes, Halloween bios, and spooky edits.',
+      'Generate creepy Zalgo, corrupted, slashed and dripping glitch Unicode text instantly. Perfect for Discord memes, Halloween bios and spooky edits.',
     keywords:
       'glitch text generator, zalgo text generator, cursed text generator, creepy text copy paste, corrupted text maker',
     badge: 'Zalgo & Glitch Effects',
@@ -214,9 +214,9 @@ export const SEO_PAGES = {
     key: 'bold',
     path: '/bold-text-generator',
     navLabel: 'Bold Text',
-    title: 'Bold & Fraktur Text Generator — Gothic & Heavy Unicode Fonts | StylizeText',
+    title: 'Bold Text Generator – Fraktur & Gothic Fonts | StylizeText',
     description:
-      'Turn plain text into Bold Serif, Bold Sans, Bold Italic, Double-Struck, and Gothic Bold Fraktur Unicode fonts. One-click copy and paste for LinkedIn, X, Facebook, and Instagram.',
+      'Turn plain text into Bold Serif, Bold Sans, Double-Struck and Gothic Fraktur Unicode fonts. Copy and paste to LinkedIn, X, Facebook and Instagram.',
     keywords:
       'bold text generator, bold font copy paste, fraktur text generator, gothic font generator, double struck text',
     badge: 'Bold & Fraktur Fonts',
@@ -250,9 +250,9 @@ export const SEO_PAGES = {
     key: 'small-caps',
     path: '/small-caps-generator',
     navLabel: 'Small Caps',
-    title: 'Small Caps & Aesthetic Text Generator — Tiny Fonts Copy Paste | StylizeText',
+    title: 'Small Caps Generator – Tiny Aesthetic Text | StylizeText',
     description:
-      'Convert text into clean Small Caps, Tiny Superscript, Subscript, and minimal aesthetic Unicode fonts. Copy and paste for clean bios, captions, Discord channels, and notes.',
+      'Convert text into clean Small Caps, tiny superscript, subscript and minimal aesthetic Unicode fonts. Copy and paste into bios, captions and Discord.',
     keywords:
       'small caps generator, tiny text generator, superscript generator, aesthetic small caps copy paste, mini font generator',
     badge: 'Small Caps & Tiny Text',
@@ -296,11 +296,38 @@ export function buildWebAppSchema(page) {
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',
     description: page.description,
+    inLanguage: 'en',
+    image: DEFAULT_OG_IMAGE,
+    isAccessibleForFree: true,
+    publisher: { '@id': `${SITE_URL}/#organization` },
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
     },
+  };
+}
+
+export function buildOrganizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
+  };
+}
+
+export function buildWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    inLanguage: 'en',
+    publisher: { '@id': `${SITE_URL}/#organization` },
   };
 }
 

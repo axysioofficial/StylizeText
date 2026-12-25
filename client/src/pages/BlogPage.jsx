@@ -35,7 +35,7 @@ export default function BlogPage() {
     <PageLayout
       path="/blog"
       navLabel="Blog"
-      title="Blog — Fancy Fonts, Instagram Bio & Gaming Name Guides | StylizeText"
+      title="Blog – Fancy Fonts & Gaming Name Guides | StylizeText"
       description="Read practical guides on the best Instagram bio fonts, stylish Free Fire & BGMI gaming names, and how Unicode fancy text works."
       keywords="stylizetext blog, instagram bio font tips, gaming name guide, unicode typography blog"
       badge="Guides & Tutorials"

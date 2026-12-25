@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from './Seo.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import Breadcrumbs from './Breadcrumbs.jsx';
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '../config/seoPages.js';
+import { SITE_NAME, SITE_URL } from '../config/seoPages.js';
 
 export default function PageLayout({
   path,
@@ -16,6 +16,10 @@ export default function PageLayout({
   h1Accent,
   subtitle,
   extraSchemas = [],
+  noindex = false,
+  seoType = 'website',
+  publishedTime,
+  modifiedTime,
   children,
 }) {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -44,37 +48,31 @@ export default function PageLayout({
     ],
   };
 
-  const allSchemas = [breadcrumbSchema, ...extraSchemas];
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonicalUrl,
+    inLanguage: 'en',
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
+  };
+
+  const allSchemas = noindex ? [] : [webPageSchema, breadcrumbSchema, ...extraSchemas];
 
   return (
     <div id="top" className="relative flex min-h-screen flex-col bg-[#0F172A] text-[#F8FAFC]">
-      <Helmet>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        {keywords && <meta name="keywords" content={keywords} />}
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={canonicalUrl} />
-
-        {/* Open Graph */}
-        <meta property="og:site_name" content={SITE_NAME} />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
-
-        {allSchemas.map((schema, idx) => (
-          <script key={`${path}-schema-${idx}`} type="application/ld+json">
-            {JSON.stringify(schema)}
-          </script>
-        ))}
-      </Helmet>
+      <Seo
+        path={path}
+        title={title}
+        description={description}
+        keywords={keywords}
+        noindex={noindex}
+        type={seoType}
+        publishedTime={publishedTime}
+        modifiedTime={modifiedTime}
+        schemas={allSchemas}
+      />
 
       <Header
         isPreviewOpen={isPreviewOpen}

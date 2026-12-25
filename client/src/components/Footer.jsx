@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SEO_PAGE_LIST } from '../config/seoPages.js';
 import BrandLogo from './BrandLogo.jsx';
+import { ANALYTICS_ENABLED, OPEN_CONSENT_EVENT } from '../lib/analytics.js';
 
 const RESOURCE_LINKS = [
   { to: '/how-it-works', label: 'How It Works' },
@@ -96,7 +97,18 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-[#334155]/50 pt-5 text-center text-[12px] text-[#64748B] sm:flex sm:items-center sm:justify-between sm:text-left">
           <p>© {new Date().getFullYear()} StylizeText. Free Unicode Font Generator.</p>
-          <p className="mt-1 sm:mt-0">Crafted with React, Vite, Express &amp; Unicode.</p>
+          <div className="mt-1 flex items-center justify-center gap-4 sm:mt-0">
+            {ANALYTICS_ENABLED && (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                className="underline-offset-2 hover:text-[#F8FAFC] hover:underline"
+              >
+                Cookie settings
+              </button>
+            )}
+            <p>Crafted with React, Vite, Express &amp; Unicode.</p>
+          </div>
         </div>
       </div>
     </footer>

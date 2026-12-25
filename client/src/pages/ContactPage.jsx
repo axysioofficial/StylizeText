@@ -56,7 +56,7 @@ export default function ContactPage() {
     <PageLayout
       path="/contact"
       navLabel="Contact Us"
-      title="Contact Us — Feedback, Bug Reports & Font Suggestions | StylizeText"
+      title="Contact Us – Feedback & Font Suggestions | StylizeText"
       description="Get in touch with the StylizeText team to suggest new Unicode font styles, report rendering bugs, or share feedback."
       keywords="contact stylizetext, suggest fancy font, report font bug, stylizetext support"
       badge="Get In Touch"

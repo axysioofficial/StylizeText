@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import NotFoundPage from './NotFoundPage.jsx';
 import PageLayout from '../components/PageLayout.jsx';
 import { getBlogPostBySlug } from '../data/blogPosts.js';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '../config/seoPages.js';
@@ -9,7 +10,7 @@ export default function BlogPostPage() {
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <NotFoundPage />;
   }
 
   const articleSchema = {
@@ -18,8 +19,10 @@ export default function BlogPostPage() {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    image: DEFAULT_OG_IMAGE,
+    dateModified: post.updatedAt || post.publishedAt,
+    image: [DEFAULT_OG_IMAGE],
+    inLanguage: 'en',
+    articleSection: post.category,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/blog/${post.slug}`,
@@ -42,12 +45,15 @@ export default function BlogPostPage() {
     <PageLayout
       path={`/blog/${post.slug}`}
       navLabel={post.category}
-      title={`${post.title} | ${SITE_NAME} Blog`}
+      title={post.seoTitle || `${post.title} | ${SITE_NAME}`}
       description={post.excerpt}
       keywords={`${post.category.toLowerCase()} fonts, fancy text guide, unicode fonts, stylizetext blog`}
       badge={`${post.category} Guide`}
       h1Start={post.title}
       subtitle={post.excerpt}
+      seoType="article"
+      publishedTime={post.publishedAt}
+      modifiedTime={post.updatedAt || post.publishedAt}
       extraSchemas={[articleSchema]}
     >
       <article className="space-y-8">

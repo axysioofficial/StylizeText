@@ -64,8 +64,8 @@ export default function HowItWorksPage() {
     <PageLayout
       path="/how-it-works"
       navLabel="How It Works"
-      title="How It Works — How Unicode Fancy Text Generators Work | StylizeText"
-      description="Discover how StylizeText converts plain text into 110+ stylish copy-paste Unicode fonts in 4 simple steps—and why they work on Instagram, Discord, Free Fire, and BGMI."
+      title="How It Works – Unicode Fancy Text Explained | StylizeText"
+      description="See how StylizeText turns plain text into 110+ copy-paste Unicode fonts in 4 simple steps, and why they work on Instagram, Discord and Free Fire."
       keywords="how fancy text generator works, how unicode fonts work, copy paste fonts guide, stylizetext tutorial"
       badge="Step-by-Step Guide"
       h1Start="How"

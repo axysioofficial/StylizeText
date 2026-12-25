@@ -16,6 +16,7 @@ import {
   generateFonts,
   trackCopy,
 } from '../api/client.js';
+import { trackEvent } from '../lib/analytics.js';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { useFavorites } from '../hooks/useFavorites.js';
 
@@ -82,13 +83,8 @@ export default function FontGeneratorPage({ page }) {
   const [activeCategory, setActiveCategory] = useState(page.initialTab || 'All');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [viewMode, setViewMode] = useState(() => {
-    try {
-      return localStorage.getItem('stylizetext_view') === 'list' ? 'list' : 'grid';
-    } catch {
-      return 'grid';
-    }
-  });
+  const [viewMode, setViewMode] = useState('grid');
+  const viewLoadedRef = useRef(false);
 
   const [styles, setStyles] = useState([]);
   const [popularIds, setPopularIds] = useState([]);
@@ -105,7 +101,19 @@ export default function FontGeneratorPage({ page }) {
   const toastTimerRef = useRef(null);
   const resultsRef = useRef(null);
 
+  // Read saved view after mount (keeps SSR/hydration markup identical), then persist changes
   useEffect(() => {
+    if (!viewLoadedRef.current) {
+      viewLoadedRef.current = true;
+      try {
+        if (localStorage.getItem('stylizetext_view') === 'list') {
+          setViewMode('list');
+          return;
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
     try {
       localStorage.setItem('stylizetext_view', viewMode);
     } catch {
@@ -263,6 +271,13 @@ export default function FontGeneratorPage({ page }) {
         showToast('Could not copy to clipboard');
         return;
       }
+
+      trackEvent('copy_style', {
+        style_id: styleItem.id,
+        style_name: styleItem.name,
+        style_category: styleItem.category,
+        page_path: window.location.pathname,
+      });
 
       setSelectedPreviewId(styleItem.id);
       setCopiedId(styleItem.id);
