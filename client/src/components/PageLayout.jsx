@@ -3,6 +3,8 @@ import Seo from './Seo.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import Breadcrumbs from './Breadcrumbs.jsx';
+import AdBanner, { AD_UNITS } from './AdBanner.jsx';
+import AdSideRail from './AdSideRail.jsx';
 import { SITE_NAME, SITE_URL } from '../config/seoPages.js';
 
 export default function PageLayout({
@@ -131,9 +133,19 @@ export default function PageLayout({
           </div>
         </section>
 
-        {/* Page Content */}
-        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-14">
-          {children}
+        {/* Page Content + Left & Right Sticky Ad Sidebars (desktop xl+) */}
+        <div className="mx-auto flex w-full max-w-[1440px] items-start justify-center gap-6 px-4 py-12 sm:px-6 sm:py-14">
+          <AdSideRail side="left" />
+
+          <div className="min-w-0 flex-1 max-w-4xl">
+            {children}
+
+            <div className="mt-12 flex justify-center">
+              <AdBanner unit={AD_UNITS.rect300x250} />
+            </div>
+          </div>
+
+          <AdSideRail side="right" />
         </div>
       </main>
 

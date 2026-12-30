@@ -10,6 +10,9 @@ import SeoHead from './SeoHead.jsx';
 import Breadcrumbs from './Breadcrumbs.jsx';
 import SeoContentSection from './SeoContentSection.jsx';
 import Footer from './Footer.jsx';
+import AdBanner, { AD_UNITS } from './AdBanner.jsx';
+import AdSideRail from './AdSideRail.jsx';
+import NativeAdBanner from './NativeAdBanner.jsx';
 import {
   fetchCategories,
   fetchPopular,
@@ -395,35 +398,45 @@ export default function FontGeneratorPage({ page }) {
           </div>
         </section>
 
-        {/* Sticky Glass Command Input Bar + Generate Button */}
-        <StickyInputBar
-          value={inputText}
-          onChange={setInputText}
-          onClear={() => setInputText('')}
-          onGenerate={handleManualGenerate}
-          isLoading={isLoading}
-          maxLength={MAX_LENGTH}
-        />
+        {/* Main Workspace + Left & Right Sticky Ad Sidebars (desktop xl+) */}
+        <div className="mx-auto flex w-full max-w-[1520px] items-start justify-center gap-5 px-3 sm:px-5">
+          <AdSideRail side="left" />
 
-        {/* Category Filter Tabs + Search + Grid/List Toggle */}
-        <CategoryTabs
-          categories={categories}
-          activeCategory={activeCategory}
-          onSelect={setActiveCategory}
-          favoritesCount={favorites.length}
-          recommendedLabel={recommendedLabel}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
-        />
+          <div className="min-w-0 flex-1 max-w-6xl">
+            {/* Sticky Glass Command Input Bar + Generate Button */}
+            <StickyInputBar
+              value={inputText}
+              onChange={setInputText}
+              onClear={() => setInputText('')}
+              onGenerate={handleManualGenerate}
+              isLoading={isLoading}
+              maxLength={MAX_LENGTH}
+            />
 
-        {/* Results Section (min-h prevents CLS while initial API data loads) */}
-        <section
-          ref={resultsRef}
-          aria-labelledby="results-heading"
-          className="mx-auto min-h-[580px] w-full max-w-6xl scroll-mt-44 px-4 pb-14 pt-5 sm:px-6"
-        >
+            {/* Category Filter Tabs + Search + Grid/List Toggle */}
+            <CategoryTabs
+              categories={categories}
+              activeCategory={activeCategory}
+              onSelect={setActiveCategory}
+              favoritesCount={favorites.length}
+              recommendedLabel={recommendedLabel}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              viewMode={viewMode}
+              onViewModeChange={setViewMode}
+            />
+
+            {/* 468x60 Leaderboard Banner (hidden on tiny phones to prevent overflow) */}
+            <div className="hidden justify-center px-4 pt-4 sm:flex sm:px-6">
+              <AdBanner unit={AD_UNITS.banner468x60} />
+            </div>
+
+            {/* Results Section (min-h prevents CLS while initial API data loads) */}
+            <section
+              ref={resultsRef}
+              aria-labelledby="results-heading"
+              className="mx-auto min-h-[580px] w-full max-w-6xl scroll-mt-44 px-4 pb-10 pt-5 sm:px-6"
+            >
           {!error && (
             <div className="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-end">
               <div className="flex items-center gap-2.5">
@@ -571,10 +584,24 @@ export default function FontGeneratorPage({ page }) {
               />
             </>
           )}
-        </section>
+            </section>
 
-        {/* Below-the-Fold Bento SEO Content & FAQ Accordion */}
-        <SeoContentSection page={page} />
+            {/* Native Banner Ad */}
+            <div className="px-4 pb-10 sm:px-6">
+              <NativeAdBanner />
+            </div>
+
+            {/* Below-the-Fold Bento SEO Content & FAQ Accordion */}
+            <SeoContentSection page={page} />
+
+            {/* 300x250 Medium Rectangle Banner */}
+            <div className="flex justify-center px-4 pb-12 sm:px-6">
+              <AdBanner unit={AD_UNITS.rect300x250} />
+            </div>
+          </div>
+
+          <AdSideRail side="right" />
+        </div>
       </main>
 
       <Footer />
